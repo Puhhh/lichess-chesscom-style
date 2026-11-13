@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Lichess Chess.com Boardpack
 // @namespace    https://github.com/Puhhh/lichess-chesscom-style
-// @version      0.1.1
+// @version      0.1.2
 // @description  Replace the Lichess board texture with a Chess.com-style board.
 // @author       Puhhh
 // @match        https://lichess.org/*
@@ -14,7 +14,6 @@
   'use strict';
 
   const STYLE_ID = 'lichess-chesscom-boardpack-style';
-  const ROOT_CLASS = 'lichess-chesscom-boardpack';
   const BOARD_THEME = 'brown';
   const BOARD_SIZE = 200;
   const chessComBoards = 'https://images.chesscomfiles.com/chess-themes/boards/';
@@ -34,9 +33,11 @@
   }
 
   function boardCss(url) {
+    // Lichess replaces the HTML class attribute when applying its theme.
+    // Keep specificity without depending on classes on that element.
     return `
-.${ROOT_CLASS}.${ROOT_CLASS}.${ROOT_CLASS} cg-board::before,
-.${ROOT_CLASS}.${ROOT_CLASS}.${ROOT_CLASS} .is2d cg-board::before {
+:root:root:root cg-board::before,
+:root:root:root .is2d cg-board::before {
   background-image: url("${url}") !important;
   background-size: cover !important;
   background-position: center !important;
@@ -55,8 +56,6 @@
 
     const url = boardUrl();
     if (!url) return false;
-
-    document.documentElement.classList.add(ROOT_CLASS);
 
     let style = document.getElementById(STYLE_ID);
     if (!style) {

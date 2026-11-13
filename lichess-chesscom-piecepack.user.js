@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Lichess Chess.com Piecepack
 // @namespace    https://github.com/Puhhh/lichess-chesscom-style
-// @version      0.1.0
+// @version      0.1.1
 // @description  Replace the Lichess chess pieces with a Chess.com-style piece set.
 // @author       Puhhh
 // @match        https://lichess.org/*
@@ -14,7 +14,6 @@
   'use strict';
 
   const STYLE_ID = 'lichess-chesscom-piecepack-style';
-  const ROOT_CLASS = 'lichess-chesscom-piecepack';
   const PIECE_THEME = 'neo';
   const PIECE_SIZE = 150;
   const chessComPieces = 'https://images.chesscomfiles.com/chess-themes/pieces/';
@@ -40,10 +39,12 @@
   }
 
   function pieceRule(color, piece) {
+    // Lichess replaces the HTML class attribute when applying its theme.
+    // Keep specificity without depending on classes on that element.
     return `
-.${ROOT_CLASS}.${ROOT_CLASS}.${ROOT_CLASS} cg-board piece.${color}.${piece},
-.${ROOT_CLASS}.${ROOT_CLASS}.${ROOT_CLASS} .is2d piece.${color}.${piece},
-.${ROOT_CLASS}.${ROOT_CLASS}.${ROOT_CLASS} piece.${color}.${piece} {
+:root:root:root cg-board piece.${color}.${piece},
+:root:root:root .is2d piece.${color}.${piece},
+:root:root:root piece.${color}.${piece} {
   background-image: url("${pieceUrl(color, piece)}") !important;
   background-size: contain !important;
 }`;
@@ -57,8 +58,6 @@
 
   function installPieceTheme() {
     if (!isLichessHost(window.location.hostname)) return false;
-
-    document.documentElement.classList.add(ROOT_CLASS);
 
     let style = document.getElementById(STYLE_ID);
     if (!style) {

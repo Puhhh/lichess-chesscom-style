@@ -79,7 +79,7 @@ test('injects a Chess.com board stylesheet on Lichess', () => {
   assert.match(appended[0].textContent, /cg-board::before/);
   assert.match(appended[0].textContent, /background-image:\s*url\("https:\/\/images\.chesscomfiles\.com\/chess-themes\/boards\/brown\/200\.png"\)/);
   assert.match(appended[0].textContent, /background-size:\s*cover !important/);
-  assert.match(appended[0].textContent, /\.lichess-chesscom-boardpack\.lichess-chesscom-boardpack\.lichess-chesscom-boardpack cg-board::before/);
+  assert.match(appended[0].textContent, /:root:root:root cg-board::before/);
 });
 
 test('does not inject the board stylesheet outside Lichess', () => {

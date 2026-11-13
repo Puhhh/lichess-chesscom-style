@@ -61,13 +61,13 @@ test('injects a Chess.com piece stylesheet on Lichess', () => {
   assert.equal(appended.length, 1);
   assert.equal(appended[0].tagName, 'STYLE');
   assert.equal(appended[0].id, 'lichess-chesscom-piecepack-style');
-  assert.deepEqual(document.documentElement.classList.added, ['lichess-chesscom-piecepack']);
+  assert.deepEqual(document.documentElement.classList.added, []);
   assert.match(appended[0].textContent, /cg-board piece\.white\.king/);
   assert.match(appended[0].textContent, /piece\.black\.pawn/);
   assert.match(appended[0].textContent, /background-image:\s*url\("https:\/\/images\.chesscomfiles\.com\/chess-themes\/pieces\/neo\/150\/wk\.png"\)/);
   assert.match(appended[0].textContent, /background-image:\s*url\("https:\/\/images\.chesscomfiles\.com\/chess-themes\/pieces\/neo\/150\/bp\.png"\)/);
   assert.match(appended[0].textContent, /background-size:\s*contain !important/);
-  assert.match(appended[0].textContent, /\.lichess-chesscom-piecepack\.lichess-chesscom-piecepack\.lichess-chesscom-piecepack cg-board piece\.white\.king/);
+  assert.match(appended[0].textContent, /:root:root:root cg-board piece\.white\.king/);
 });
 
 test('does not inject the piece stylesheet outside Lichess', () => {

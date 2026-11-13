@@ -53,6 +53,8 @@ When moving backward through a game tree, Lichess may update the current ply wit
 
 The piecepack injects a small stylesheet on Lichess pages. It targets Lichess 2D piece classes such as `piece.white.king` and `piece.black.pawn`, then replaces their backgrounds with Chess.com piece image URLs.
 
+Both visual scripts keep their CSS independent of the HTML theme classes, so Lichess can switch themes or replace those classes without disabling the replacements.
+
 **Boardpack**
 
 The boardpack injects a small stylesheet on Lichess pages. Lichess renders the 2D board texture on `cg-board::before`, so the script targets that pseudo-element and replaces its background with a Chess.com board image URL.
