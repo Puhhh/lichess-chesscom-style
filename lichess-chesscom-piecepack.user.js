@@ -1,9 +1,11 @@
 // ==UserScript==
 // @name         Lichess Chess.com Piecepack
 // @namespace    https://github.com/Puhhh/lichess-chesscom-style
-// @version      0.1.1
+// @version      0.1.2
 // @description  Replace the Lichess chess pieces with a Chess.com-style piece set.
 // @author       Puhhh
+// @updateURL    https://raw.githubusercontent.com/Puhhh/lichess-chesscom-style/main/lichess-chesscom-piecepack.user.js
+// @downloadURL  https://raw.githubusercontent.com/Puhhh/lichess-chesscom-style/main/lichess-chesscom-piecepack.user.js
 // @match        https://lichess.org/*
 // @match        https://*.lichess.org/*
 // @run-at       document-start

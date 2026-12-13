@@ -22,14 +22,17 @@ Lichess has its own sound sets, piece themes, and board textures, but some playe
 ## Installation
 
 1. Install [Tampermonkey](https://www.tampermonkey.net/) for your browser.
-2. Open the Tampermonkey dashboard and click **Create a new script**.
-3. Delete the default content, then paste the full contents of the script you want to use:
-   - [`lichess-chesscom-soundpack.user.js`](lichess-chesscom-soundpack.user.js) for sounds.
-   - [`lichess-chesscom-piecepack.user.js`](lichess-chesscom-piecepack.user.js) for pieces.
-   - [`lichess-chesscom-boardpack.user.js`](lichess-chesscom-boardpack.user.js) for the board texture.
-4. Press **Ctrl+S** (or **Cmd+S**) to save.
-5. Repeat the same steps for any other script you want to enable.
-6. Open any Lichess page — the enabled replacements are installed automatically.
+2. Open the installation link for each script you want and confirm in Tampermonkey.
+   - [Install Soundpack](https://raw.githubusercontent.com/Puhhh/lichess-chesscom-style/main/lichess-chesscom-soundpack.user.js)
+   - [Install Piecepack](https://raw.githubusercontent.com/Puhhh/lichess-chesscom-style/main/lichess-chesscom-piecepack.user.js)
+   - [Install Boardpack](https://raw.githubusercontent.com/Puhhh/lichess-chesscom-style/main/lichess-chesscom-boardpack.user.js)
+3. Open or reload Lichess to apply the enabled scripts.
+
+## Updating in Tampermonkey
+
+Select **Check for userscript updates** from the Tampermonkey extension menu to check manually. Tampermonkey can also check on the schedule set in its settings. Each script checks its own published version on GitHub.
+
+If you originally installed a script by pasting its source into the editor, open its installation link above once and confirm the update to set up future checks. Save a copy of any edits you made in the editor before updating, as the published version can replace them.
 
 ## How It Works
 
@@ -144,6 +147,8 @@ node --check lichess-chesscom-soundpack.user.js
 node --check lichess-chesscom-piecepack.user.js
 node --check lichess-chesscom-boardpack.user.js
 ```
+
+Increase the `@version` of each changed userscript before publishing it to `main` so Tampermonkey can detect the update.
 
 ## License
 

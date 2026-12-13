@@ -1,9 +1,11 @@
 // ==UserScript==
 // @name         Lichess Chess.com Boardpack
 // @namespace    https://github.com/Puhhh/lichess-chesscom-style
-// @version      0.1.2
+// @version      0.1.3
 // @description  Replace the Lichess board texture with a Chess.com-style board.
 // @author       Puhhh
+// @updateURL    https://raw.githubusercontent.com/Puhhh/lichess-chesscom-style/main/lichess-chesscom-boardpack.user.js
+// @downloadURL  https://raw.githubusercontent.com/Puhhh/lichess-chesscom-style/main/lichess-chesscom-boardpack.user.js
 // @match        https://lichess.org/*
 // @match        https://*.lichess.org/*
 // @run-at       document-start

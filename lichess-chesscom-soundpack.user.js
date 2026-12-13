@@ -1,9 +1,11 @@
 // ==UserScript==
 // @name         Lichess Chess.com Soundpack
 // @namespace    https://github.com/Puhhh/lichess-chesscom-style
-// @version      0.1.19
+// @version      0.1.20
 // @description  Replace Lichess board sounds with Chess.com sound URLs.
 // @author       Puhhh
+// @updateURL    https://raw.githubusercontent.com/Puhhh/lichess-chesscom-style/main/lichess-chesscom-soundpack.user.js
+// @downloadURL  https://raw.githubusercontent.com/Puhhh/lichess-chesscom-style/main/lichess-chesscom-soundpack.user.js
 // @match        https://lichess.org/*
 // @match        https://*.lichess.org/*
 // @run-at       document-start
